@@ -7,7 +7,7 @@ def get_database():
         client = MongoClient(setting.mongo_host , serverSelectionTimeoutMS=5000)
         client.admin.command("ping")
         print("✓ Successfully connected to MongoDB!")
-        db = client[setting.mongo_host]
+        db = client[setting.mongo_db]
         return db
 
     except ConnectionFailure as e:

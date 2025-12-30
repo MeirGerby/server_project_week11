@@ -1,0 +1,47 @@
+from pymongo import MongoClient 
+# from pymongo.errors import 
+from schemas.contact_schema import Contact
+from core.config import setting
+from db.connect_to_db import get_database
+
+contact = dict(first_name="meir", last_name="gerby", phone_number="054-7952783")
+
+class ContactCrud:
+
+    @classmethod
+    def get_collection(cls):
+        """get the connection to db and return the collection of contacts"""
+        db = get_database()
+        contacts_collection = db[setting.mongo_table] if db is not None else None
+        return contacts_collection 
+
+    @staticmethod 
+    def create_contact(first_name: str, last_name: str, phone_number: str) -> str: 
+        """create a new contact within the db"""
+        collection = ContactCrud.get_collection()
+        _id = None 
+        if collection is not None:
+            try:
+                collection.insert_one({
+                        'first_name': first_name,
+                        "last_name": last_name,
+                        "phone_number": phone_number
+                    }) 
+                _id = collection.find({"first_name": first_name}, {'_id': True})
+                return f"The contact added seccesfully. Contact ID: {_id}" 
+
+            except:
+                return "Error: Can't insert the contact into db"
+        return ""
+
+    @staticmethod    
+    def get_all_contacts(): # -> list[Contact]:  # → returns list of Contact objects
+        collection = ContactCrud.get_collection()
+
+    @staticmethod
+    def update_contact(id: str, contact_data: dict) -> bool: # → returns success boolean
+        pass
+
+    @staticmethod
+    def delete_contact(id: str) -> bool: # → returns success boolean
+        pass 
