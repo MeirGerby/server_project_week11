@@ -23,3 +23,18 @@ def delete_contact(id) -> str:
     return f"" 
 
 # uvicorn.run(app, host="localhost", port=5000)
+    # @staticmethod
+    # def get_contacts():
+    #     server.get_all_contacts()
+
+    # @staticmethod
+    # def add_contact():
+    #     server.add_new_contacts() 
+
+    # @staticmethod
+    # def update_contact():
+    #     server.update_contact() 
+
+    # @staticmethod
+    # def delete_contact():
+    #     server.delete_contact()

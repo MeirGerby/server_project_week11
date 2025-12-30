@@ -1,2 +1,26 @@
+version: '3.8'
 services:
-  image: 
+  # Application service
+  web:
+    build:
+      container_name: fastapi_server
+      requirements_file: requirements.txt
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/app
+    env_file: .env
+    depends_on:
+      - mongodb
+
+  # MongoDB Database
+  mongodb:
+    image: mongo:latest
+    env_file: .env
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db 
+
+volumes:
+  mongo_data:
