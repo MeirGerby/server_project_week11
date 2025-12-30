@@ -1,5 +1,4 @@
 from pymongo import MongoClient 
-# from pymongo.errors import 
 from schemas.contact_schema import Contact
 from core.config import setting
 from db.connect_to_db import get_database
@@ -13,7 +12,7 @@ class ContactCrud:
         """get the connection to db and return the collection of contacts"""
         db = get_database()
         contacts_collection = db[setting.mongo_table] if db is not None else None
-        return contacts_collection 
+        return contacts_collection
 
     @staticmethod 
     def create_contact(first_name: str, last_name: str, phone_number: str) -> str: 
@@ -32,16 +31,44 @@ class ContactCrud:
 
             except:
                 return "Error: Can't insert the contact into db"
-        return ""
-
+        return "" 
+    
     @staticmethod    
-    def get_all_contacts(): # -> list[Contact]:  # → returns list of Contact objects
+    def get_all_contacts() -> list:  
+        """return a list of all contacts"""
         collection = ContactCrud.get_collection()
+        contacts = None 
+        if collection is not None:
+            try:
+                contacts = collection.find()
+                return [contacts] 
+            except:
+                print("Erorr: didn't get the conntacts' list")
+        return []
 
     @staticmethod
-    def update_contact(id: str, contact_data: dict) -> bool: # → returns success boolean
-        pass
+    def update_contact(id: str, contact_data: dict[str, str]) -> bool:
+        """update cotact based on its id """
+        collection = ContactCrud.get_collection()
+        contacts = None 
+        if collection is not None: 
+            try: 
+                contacts = collection.update_one({"id": id}, {**contact_data}) 
+                if contacts:
+                    return True 
+            except:
+                print("didn't update the contact")
+        return False 
 
     @staticmethod
-    def delete_contact(id: str) -> bool: # → returns success boolean
-        pass 
+    def delete_contact(id: str) -> bool: 
+        collection = ContactCrud.get_collection()
+        contacts = None 
+        if collection is not None: 
+            try: 
+                contacts = collection.delete_one({"id": id}) 
+                if contacts:
+                    return True 
+            except:
+                print("didn't update the contact")
+        return False 
