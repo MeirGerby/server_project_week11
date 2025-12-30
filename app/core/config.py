@@ -1,7 +1,15 @@
 # from pydantic_settings import BaseSettings 
-from dotenv import load_dotenv 
-import os 
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import Field 
 
-HOST = os.getenv("MONGO_HOST")
-MONGO_DB = os.getenv("MONGO_DB")
-MONGO_PORT = os.getenv("MONGO_PORT")
+class Setting(BaseSettings):
+    mongo_host: str # = Field(default="localhost")
+    mongo_db: str # = Field(default='contactsdb')
+    mongo_port: str # = Field(default='27017')
+
+    model_config = SettingsConfigDict(
+        env_file = ".env",
+        case_sensitive=False
+        )
+
+setting = Setting()
