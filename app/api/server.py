@@ -1,6 +1,6 @@
 from fastapi import FastAPI 
-import uvicorn 
-from app.schemas.contact_schema import Contact 
+from schemas.contact_schema import Contact 
+from services.contacts_service import ContactsService
 
 
 
@@ -8,33 +8,27 @@ app = FastAPI()
 
 @app.get("/contacts")
 def get_all_contacts() -> list[Contact]:
+    contacts = ContactsService.get_contacts()
+    if contacts:
+        return contacts
     return []
 
 @app.post("/contacts")
 def add_new_contacts(contact: Contact) -> str:
-    return f""
-
+    return ContactsService.add_contact(contact)
+    
 @app.put("/contacts/{id}")
 def update_contact(id, contact: Contact) -> str:
-    return f""
+    if ContactsService.update_contact(id, contact):
+        return f"the contact updated seccessfully"
+    else:
+        return f"the contact did not updated seccessfully"
 
 @app.delete("/contacts/{id}")
 def delete_contact(id) -> str:
-    return f"" 
+    if ContactsService.delete_contact(id):
+        return f"the contact removed seccessfully"
+    else:
+        return f"the contact did not removed seccessfully"
 
-# uvicorn.run(app, host="localhost", port=5000)
-    # @staticmethod
-    # def get_contacts():
-    #     server.get_all_contacts()
 
-    # @staticmethod
-    # def add_contact():
-    #     server.add_new_contacts() 
-
-    # @staticmethod
-    # def update_contact():
-    #     server.update_contact() 
-
-    # @staticmethod
-    # def delete_contact():
-    #     server.delete_contact()

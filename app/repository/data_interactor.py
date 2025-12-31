@@ -62,6 +62,7 @@ class ContactCrud:
 
     @staticmethod
     def delete_contact(id: str) -> bool: 
+        """delete a contact from db dased on its id"""
         collection = ContactCrud.get_collection()
         contacts = None 
         if collection is not None: 

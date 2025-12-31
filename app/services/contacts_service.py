@@ -13,22 +13,39 @@ class ContactsService:
     def find_id():
         """finding the id base on the fields"""
         pass 
+    
+    @classmethod
+    def convert_to_dict(cls, contact: Contact):
+        """convert contact object into dict"""
+        return contact.model_dump()
+    
+    @classmethod
+    def convert_to_contact(cls, first_name: str, last_name: str, phone_number: str):
+        """convert contact dict to an object"""
+        return Contact(first_name=first_name, last_name=last_name, phone_number=phone_number)
+    
+
+    
     @staticmethod
-    def get_contacts():
-        ContactCrud.get_all_contacts()
+    def get_contacts() -> list[Contact]:
+        contact_list = ContactCrud.get_all_contacts()
+        if contact_list:
+            return contact_list 
+        return []
 
     @staticmethod
     def add_contact(contact: Contact):
-        contact_dict = contact.model_dump()
-        ContactCrud.create_contact(**contact_dict)
+        contact_dict = ContactsService.convert_to_dict(contact)
+        return ContactCrud.create_contact(**contact_dict)
+        
 
     @staticmethod
-    def update_contact(contact: Contact):
-        contact_dict = contact.model_dump()
-        ContactCrud.update_contact(**contact_dict)
+    def update_contact(id: str, contact: Contact):
+        contact_dict = ContactsService.convert_to_dict(contact)
+        return ContactCrud.update_contact(**contact_dict)
 
     @staticmethod
-    def delete_contact():
-        ContactCrud.delete_contact()
+    def delete_contact(id):
+        return ContactCrud.delete_contact(id)
 
 
