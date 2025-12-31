@@ -1,16 +1,18 @@
 from pymongo import MongoClient 
 from schemas.contact_schema import Contact
 from core.config import setting
-from db.connect_to_db import get_database
+from db.connect_to_db import DBConnection
+from bson.objectid import ObjectId
 
 contact = dict(first_name="meir", last_name="gerby", phone_number="054-7952783")
 
 class ContactCrud:
 
-    @classmethod
-    def get_collection(cls):
+
+    @staticmethod
+    def get_collection():
         """get the connection to db and return the collection of contacts"""
-        db = get_database()
+        db = DBConnection.get_database()
         contacts_collection = db[setting.mongo_table] if db is not None else None
         return contacts_collection
 
@@ -41,7 +43,7 @@ class ContactCrud:
         if collection is not None:
             try:
                 contacts = collection.find()
-                return [contacts] 
+                return list(contacts)
             except:
                 print("Erorr: didn't get the conntacts' list")
         return []
@@ -53,7 +55,7 @@ class ContactCrud:
         contacts = None 
         if collection is not None: 
             try: 
-                contacts = collection.update_one({"id": id}, {**contact_data}) 
+                contacts = collection.update_one({"_id": ObjectId(id)}, {**contact_data}) 
                 if contacts:
                     return True 
             except:
@@ -67,7 +69,7 @@ class ContactCrud:
         contacts = None 
         if collection is not None: 
             try: 
-                contacts = collection.delete_one({"id": id}) 
+                contacts = collection.delete_one({"_id": ObjectId(id)}) 
                 if contacts:
                     return True 
             except:

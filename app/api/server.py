@@ -2,8 +2,6 @@ from fastapi import FastAPI
 from schemas.contact_schema import Contact 
 from services.contacts_service import ContactsService
 
-
-
 app = FastAPI()
 
 @app.get("/contacts")
