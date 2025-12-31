@@ -20,21 +20,8 @@ class DBConnection:
             except ConnectionFailure as e:
                 print(f"Failed to connect to MongoDB: {e}")
                 print("Make sure MongoDB is running on localhost:27017")
-                raise 
-
+                raise e
 
         return DBConnection.client # type: ignore
 
 
-def get_database():
-    try:
-        client = MongoClient(setting.mongo_host , serverSelectionTimeoutMS=5000)
-        client.admin.command("ping")
-        print("✓ Successfully connected to MongoDB!")
-        db = client[setting.mongo_db]
-        return db
-
-    except ConnectionFailure as e:
-        print(f"Failed to connect to MongoDB: {e}")
-        print("Make sure MongoDB is running on localhost:27017")
-        return None

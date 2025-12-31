@@ -14,13 +14,13 @@ class ContactsService:
         """finding the id base on the fields"""
         pass 
     
-    @classmethod
-    def convert_to_dict(cls, contact: Contact):
+    @staticmethod
+    def convert_to_dict(contact: Contact):
         """convert contact object into dict"""
         return contact.model_dump()
     
-    @classmethod
-    def convert_to_contact(cls, first_name: str, last_name: str, phone_number: str):
+    @staticmethod
+    def convert_to_contact(first_name: str, last_name: str, phone_number: str):
         """convert contact dict to an object"""
         return Contact(first_name=first_name, last_name=last_name, phone_number=phone_number)
     
@@ -42,7 +42,7 @@ class ContactsService:
     @staticmethod
     def update_contact(id: str, contact: Contact):
         contact_dict = ContactsService.convert_to_dict(contact)
-        return ContactCrud.update_contact(**contact_dict)
+        return ContactCrud.update_contact(id, contact_dict)
 
     @staticmethod
     def delete_contact(id):

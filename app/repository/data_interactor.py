@@ -4,10 +4,7 @@ from core.config import setting
 from db.connect_to_db import DBConnection
 from bson.objectid import ObjectId
 
-contact = dict(first_name="meir", last_name="gerby", phone_number="054-7952783")
-
 class ContactCrud:
-
 
     @staticmethod
     def get_collection():
@@ -23,13 +20,12 @@ class ContactCrud:
         _id = None 
         if collection is not None:
             try:
-                collection.insert_one({
+                new_contact = collection.insert_one({
                         'first_name': first_name,
                         "last_name": last_name,
                         "phone_number": phone_number
                     }) 
-                _id = collection.find({"first_name": first_name}, {'_id': True})
-                return f"The contact added seccesfully. Contact ID: {_id}" 
+                return f"The contact added seccesfully. Contact ID: {new_contact.inserted_id}" 
 
             except:
                 return "Error: Can't insert the contact into db"
@@ -55,7 +51,7 @@ class ContactCrud:
         contacts = None 
         if collection is not None: 
             try: 
-                contacts = collection.update_one({"_id": ObjectId(id)}, {**contact_data}) 
+                contacts = collection.update_one({"_id": ObjectId(id)}, {"$set": {**contact_data}}) 
                 if contacts:
                     return True 
             except:

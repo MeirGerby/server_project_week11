@@ -7,6 +7,5 @@ class Contact(BaseModel):
     phone_number: Annotated[str, Field(max_length=20)]  
 
 
-# print(Contact(first_name="meir", last_name="gerby", phone_number="93583"))
 
 
