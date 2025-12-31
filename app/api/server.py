@@ -4,7 +4,7 @@ from services.contacts_service import ContactsService
 
 app = FastAPI()
 
-@app.get("/contacts")
+@app.get("/contacts") 
 def get_all_contacts() -> list[Contact]:
     contacts = ContactsService.get_contacts()
     if contacts:
