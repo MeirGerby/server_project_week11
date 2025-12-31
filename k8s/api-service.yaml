@@ -4,13 +4,13 @@ metadata:
   name: api-service
 spec:
   type: NodePort
-  serlector:
+  selector:
     app: api
   ports:
   - protocol: TCP
-    prot: 8000
+    port: 8000
     targetPort: 8000 
-    Node Port: 30080
+    nodePort: 30080
 
 
 

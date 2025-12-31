@@ -4,11 +4,11 @@ metadata:
   name: mongodb-service
 spec:
   type: ClusterIP
-  serlector:
+  selector:
     app: mongodb
   ports:
   - protocol: TCP
-    prot: 27017
+    port: 27017
     targetPort: 27017
 
 
